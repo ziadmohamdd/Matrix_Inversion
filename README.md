@@ -60,7 +60,7 @@ Treat these as indicative. The parallel n = 1000 row is the median of four runs 
 
 ## Build and run
 
-You need Linux (or WSL on Windows), GCC and an MPI implementation. On Ubuntu or Debian:
+You need Linux (or WSL on Windows), GCC, Make and an MPI implementation. On Ubuntu or Debian:
 
 ```bash
 sudo apt install build-essential openmpi-bin libopenmpi-dev
@@ -71,10 +71,10 @@ Clone and compile:
 ```bash
 git clone https://github.com/ziadmohamdd/Matrix_Inversion.git
 cd Matrix_Inversion
-mkdir -p build
-gcc -O2 -Wall -o build/sequential src/sequential.c -lm
-mpicc -O2 -fopenmp -Wall -o build/parallel src/parallel.c -lm
+make -C src
 ```
+
+This writes both programs to `build/`. Without MPI installed, `make -C src sequential` builds the baseline alone, and `make -C src clean` removes the build.
 
 Run from the repo root, passing the matrix size:
 
@@ -91,6 +91,7 @@ Both programs use the same fixed random seed, so they invert the same matrix. Fo
 
 ```
 ├── src/
+│   ├── makefile         # Builds both programs into build/
 │   ├── sequential.c     # Single-threaded baseline
 │   └── parallel.c       # Hybrid MPI + OpenMP version
 ├── results/
